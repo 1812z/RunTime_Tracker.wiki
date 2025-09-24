@@ -36,6 +36,7 @@
 }
 ```
 
+***
 
 ### GET /api/devices
 获取所有设备的列表及其当前状态。
@@ -70,6 +71,7 @@ GET /api/stats/手机?timezoneOffset=8
 }
 ```
 
+***
 
 ### GET /api/recent/:deviceId
 获取指定设备最近30条应用切换记录。
@@ -103,6 +105,8 @@ GET /api/recent/手机
 }
 ```
 
+***
+
 ### GET /api/stats/:deviceId
 获取指定设备某天的统计数据。
 
@@ -123,6 +127,8 @@ GET /api/recent/手机
 - `appHours` (object) - 各应用每小时使用时长统计
 - `timezoneOffset` (number) - 时区偏移(小时)
 - `appName` (string) - 应用名称
+
+***
 
 ### GET /api/weekly/:deviceId
 获取指定设备某周的统计数据（7天内每个应用的每日使用时间）。
@@ -187,6 +193,8 @@ GET /api/weekly/device123?weekOffset=-1&appName=微信&timezoneOffset=8
   }
 }
 ```
+
+***
 
 ### GET /api/ip
 获取客户端IP地址。
