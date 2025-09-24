@@ -14,8 +14,8 @@
 
 1. **下载必要文件**
    ```bash
-   wget https://raw.githubusercontent.com/1812z/RunTime_Tracker/main/docker-compose.yml
-   wget https://raw.githubusercontent.com/1812z/RunTime_Tracker/main/.example.env -O .env
+   wget https://raw.githubusercontent.com/1812z/RunTime_Tracker/master/docker-compose.yml
+   wget https://raw.githubusercontent.com/1812z/RunTime_Tracker/master/.example.env -O .env
    ```
 
 2. **配置环境变量**
