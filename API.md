@@ -28,6 +28,7 @@
 | `app_name` | string | 可选 | 应用名称（running=true时必填） |
 | `running` | boolean | 可选 | 是否正在运行（默认true） |
 | `batteryLevel` | number | 可选 | 电池电量（1-100） |
+| `isCharging` | boolean | 可选 | 设备充电状态(默认false) |
 
 ### 响应
 ```json
@@ -49,26 +50,28 @@
 - `running` (boolean) - 应用是否正在运行
 - `runningSince` (date) - 应用开始运行时间
 - `batteryLevel` (number) - 当前电池电量百分比
+- `isCharging` (boolean) - 设备充电状态
+- `batteryTimestamp` (date) - 设备电量信息更新时间
 ```
 
 **示例请求：**
 ```http
-GET /api/stats/手机?timezoneOffset=8
+GET /api/devices
 ```
 
 **示例响应：**
 ```json
-{
-  "totalUsage": 238.38,
-  "appStats": {
-    "系统桌面": 20.01
-  },
-  "hourlyStats": [60.02, 32.61, 0, 0, 0, 0, 0, 6.74, 11.92, 8.78, 25.65, 25.16, 30.42, 31, 6.08, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  "appHourlyStats": {
-    "系统桌面": [1.05, 0.87, 0, 0, 0, 0, 0, 0.36, 0.79, 1.67, 2.04, 3.58, 2.66, 6.82, 0.17, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-  },
-  "timezoneOffset": 8
-}
+[
+  {
+    "device": "手机",
+    "currentApp": "Edge",
+    "running": true,
+    "runningSince": "2025-10-02T17:16:01.174Z",
+    "batteryLevel": "71",
+    "isCharging": false,
+    "batteryTimestamp": "2025-10-02T17:14:38.230Z"
+  }
+]
 ```
 
 ***
