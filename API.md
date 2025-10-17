@@ -9,8 +9,13 @@
 - [`GET /api/devices`](#get-apidevices) - 获取所有设备列表  
 - [`GET /api/recent/:deviceId`](#get-apirecentdeviceid) - 查询设备最近记录  
 - [`GET /api/stats/:deviceId`](#get-apistatsdeviceid) - 单日使用统计  
-- [`GET /api/weekly/:deviceId`](#get-apiweeklydeviceid) - 周维度统计  
-
+- [`GET /api/weekly/:deviceId`](#get-apiweeklydeviceid) - 周维度统计 
+ 
+#### AI总结  
+- [`GET /api/ai/summary/:deviceId`](#getaisummarydeviceid) - 获取设备最近AI总结  
+- [`GET /api/ai/summaries`](#getaisummaries) - 获取所有设备总结  
+- [`GET /api/ai/trigger/:deviceId`](#getaitriggerdeviceid) - 手动触发AI总结  
+- [`GET /api/ai/status`](#getaistatus) - 获取AI服务状态  
   
 
 #### 其他
@@ -196,6 +201,70 @@ GET /api/weekly/device123?weekOffset=-1&appName=微信&timezoneOffset=8
       "2025-09-24": 50.75
     }
   }
+}
+```
+
+
+## AI总结相关接口
+
+### GET /api/ai/summary/:deviceId
+获取指定设备最近生成的AI总结。
+
+**路径参数：**
+- `deviceId` (string) - 设备标识符
+
+**响应：**
+- `success` (boolean) - 请求是否成功
+- `deviceId` (string) - 设备ID
+- `summary` (string) - AI生成的总结内容
+- `timestamp` (string) - 总结生成时间
+- `dateRange` (object) - 总结覆盖的时间范围
+
+***
+
+### GET /api/ai/summaries
+获取所有设备的最近AI总结。
+
+**响应：**
+- `success` (boolean) - 请求是否成功
+- `count` (number) - 总结数量
+- `summaries` (object) - 各设备总结数据
+
+***
+
+### GET /api/ai/trigger/:deviceId
+手动触发指定设备的AI总结生成（需要secret验证）。
+
+**路径参数：**
+- `deviceId` (string) - 设备标识符
+
+**查询参数：**
+| 参数 | 类型 | 必需 | 说明 |
+|------|------|------|------|
+| `secret` | string | 是 | API密钥 |
+| `date` | string | 否 | 指定日期（YYYY-MM-DD） |
+| `timezoneOffset` | number | 否 | 时区偏移（小时） |
+
+**响应：**
+- `success` (boolean) - 是否触发成功
+- `taskId` (string) - 任务ID
+- `message` (string) - 状态信息
+
+***
+
+### GET /api/ai/status
+获取AI总结服务状态信息。
+
+**响应：**
+```json
+{
+  "enabled": true,
+  "aiConfigured": true,
+  "publishConfigured": true,
+  "cronJobsCount": 3,
+  "schedules": ["0:00", "8:00", "16:00"],
+  "model": "gpt-3.5-turbo",
+  "defaultTimezone": "UTC+8"
 }
 ```
 
