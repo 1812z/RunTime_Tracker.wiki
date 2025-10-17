@@ -11,6 +11,8 @@
 - [`GET /api/stats/:deviceId`](#get-apistatsdeviceid) - 单日使用统计  
 - [`GET /api/weekly/:deviceId`](#get-apiweeklydeviceid) - 周维度统计  
 
+  
+
 #### 其他
 - [`GET /api/ip`](#get-apiip) - 获取客户端IP  
 ---
