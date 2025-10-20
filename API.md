@@ -1,5 +1,7 @@
 
 # 📌 API 快速导航
+#### 后台管理
+- [Admin API](https://github.com/1812z/RunTime_Tracker/wiki/Admin-API)
 
 #### 数据上报
 - [`POST /api`](#post-api) - 提交设备使用数据  
