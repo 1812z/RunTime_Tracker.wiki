@@ -1,19 +1,19 @@
 # 后台管理API 文档
 
 # 📌 API 快速导航
-
-- [`POST /api`](#post-api) - 提交设备使用数据   
-
-- 管理员登录获取令牌
-- 账户信息更新
-- AI任务触发与控制
-- 系统配置查看与修改
-- 服务重启
+- [`POST /login`](#post-login) - 管理员登录获取JWT令牌
+- [`POST /account/update`](#post-account-update) - 更新管理员账户信息
+- [`POST /ai/trigger/:deviceId`](#post-aitriggerdeviceid) - 手动触发AI摘要生成
+- [`POST /ai/stop`](#post-aistop) - 停止所有AI定时任务
+- [`POST /ai/start`](#post-aistart) - 启动所有AI定时任务
+- [`GET /config`](#get-config) - 获取系统配置
+- [`POST /config`](#post-config) - 更新系统配置
+- [`POST /restart`](#post-restart) - 重启服务
 
 ## 注意事项
-配置文件修改后需要重启后端以加载新配置，具体参考  [`POST /restart`](#post-restart)
-## 认证方式
+配置文件修改后需要重启后端以加载新配置，具体参考 [`POST /restart`](#post-restart)
 
+## 认证方式
 所有接口（除登录接口外）都需要在请求头中添加：
 ```
 Authorization: Bearer <token>
@@ -21,7 +21,7 @@ Authorization: Bearer <token>
 
 ## 接口详情
 
-### POST login
+# POST /login
 **认证**: 不需要  
 **功能**: 管理员登录获取JWT令牌
 
@@ -50,6 +50,7 @@ POST /login
   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
 }
 ```
+
 失败:
 ```json
 {
@@ -60,15 +61,15 @@ POST /login
 
 ---
 
-### POST /account/update
+# POST /account/update
 **认证**: 需要  
-**功能**: 更新管理员用户名和/或密码  
+**功能**: 更新管理员用户名和/或密码
 
 #### 请求参数
 ```json
 {
-  "username": "string",
-  "password": "string"
+  "username": "string (可选)",
+  "password": "string (可选)"
 }
 ```
 
@@ -85,14 +86,14 @@ POST /account/update
 ```json
 {
   "success": true,
-  "message": "账户信息已更新（密码)",
+  "message": "账户信息已更新（密码）",
   "requireRelogin": true
 }
 ```
 
 ---
 
-### POST /ai/trigger/:deviceId
+# POST /ai/trigger/:deviceId
 **认证**: 需要  
 **功能**: 手动触发指定设备的AI摘要生成
 
@@ -100,7 +101,7 @@ POST /account/update
 ```json
 {
   "date": "YYYY-MM-DD",
-  "timezoneOffset": number
+  "timezoneOffset": "number"
 }
 ```
 
@@ -123,7 +124,7 @@ POST /ai/trigger/device001
 
 ---
 
-### POST /ai/stop
+# POST /ai/stop
 **认证**: 需要  
 **功能**: 停止所有AI定时任务
 
@@ -142,7 +143,7 @@ POST /ai/stop
 
 ---
 
-### POST /ai/start
+# POST /ai/start
 **认证**: 需要  
 **功能**: 启动所有AI定时任务
 
@@ -161,7 +162,7 @@ POST /ai/start
 
 ---
 
-### GET /config
+# GET /config
 **认证**: 需要  
 **功能**: 获取当前系统配置
 
@@ -192,17 +193,16 @@ GET /config
 
 ---
 
-### POST /config
+# POST /config
 **认证**: 需要  
 **功能**: 更新系统配置
 
 #### 请求参数
 ```json
 {
-  "PORT": number,
-  "MONGODB_URI": "string",
-  "AI_API_URL": "string",
-  // 其他可配置项...
+  "PORT": "number (可选)",
+  "MONGODB_URI": "string (可选)",
+  "AI_API_URL": "string (可选)"
 }
 ```
 
@@ -227,7 +227,7 @@ POST /config
 
 ---
 
-### POST /restart
+# POST /restart
 **认证**: 需要  
 **功能**: 重启服务
 
@@ -246,8 +246,9 @@ POST /restart
 }
 ```
 
-## 错误处理
+---
 
+## 错误处理
 所有接口返回错误时都会包含以下格式：
 ```json
 {
