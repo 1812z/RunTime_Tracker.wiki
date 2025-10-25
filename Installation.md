@@ -16,6 +16,7 @@
    ```bash
    wget https://raw.githubusercontent.com/1812z/RunTime_Tracker/master/docker-compose.yml
    wget https://raw.githubusercontent.com/1812z/RunTime_Tracker/master/.example.env -O .env
+   chmod 646 .env
    ```
 
 2. **配置参数**
@@ -47,7 +48,8 @@
 ### 方法二：手动安装
 
 1. 配置NodeJS环境22 + mongodb数据库8
-2. 配置 `.env` 文件，设置好密钥，端口，数据库链接  
-3. 启动，开放对应端口(前端端口，后端端口)    
+2. 配置 `.env` 文件，设置好端口，数据库链接等   
+3. `npm run pm2-no-daemon` 启动，开放对应端口  
 4. 前端配置文件(config.js)填入后端API地址  
 5. 对应客户端接入后端API  
+6. (可选)进入线上管理后台进一步设置  
