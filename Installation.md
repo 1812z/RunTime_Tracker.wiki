@@ -47,9 +47,44 @@
 
 ### 方法二：手动安装
 
-1. 配置NodeJS环境22 + mongodb数据库8
-2. 配置 `.env` 文件，设置好端口，数据库链接等   
-3. `npm run pm2-no-daemon` 启动，开放对应端口  
-4. 前端配置文件(config.js)填入后端API地址  
-5. 对应客户端接入后端API  
-6. (可选)进入线上管理后台进一步设置  
+1.  **准备环境**
+    *   安装 **Node.js v22+** 和 **MongoDB v8+**。
+    *   创建一个空的数据库供应用使用。
+
+2.  **获取项目代码**
+    ```bash
+    # 克隆项目仓库
+    git clone https://github.com/1812z/RunTime_Tracker.git
+    cd RunTime_Tracker
+
+    # 安装项目依赖
+    npm install
+    ```
+
+
+3.  **配置环境变量**
+    ```bash
+    # 复制环境变量示例文件
+    cp .example.env .env
+    # 编辑 .env 文件，配置以下关键参数：
+    vi .env
+    ```
+    *   `PORT`: 应用运行的端口号（默认 `3000`）。
+    *   `MONGODB_URI`: 你的 MongoDB 连接字符串（格式如：`mongodb://admin:password@mongodb:27017/deviceStats?authSource=admin`）。
+4.  **启动应用**
+    项目提供了多种启动方式，**推荐使用 PM2** 以守护进程运行：
+    ```bash
+    # 使用 PM2 启动应用（进程守护）
+    npm run pm2
+
+    # 使用 PM2 启动但不作为守护进程（当前终端关闭则应用停止）
+    npm run pm2-no-daemon
+
+    # 直接使用 Node.js 启动（用于开发或测试）
+    npm run test
+    # 或直接运行
+    node index.js
+    ```
+    确保你的防火墙或安全组已开放 `PORT` 中设置的端口。
+
+5. (可选)进入线上管理后台进一步设置  
