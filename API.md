@@ -12,7 +12,8 @@
 - [`GET /api/recent/:deviceId`](#get-apirecentdeviceid) - 查询设备最近记录  
 - [`GET /api/stats/:deviceId`](#get-apistatsdeviceid) - 单日使用统计  
 - [`GET /api/weekly/:deviceId`](#get-apiweeklydeviceid) - 周维度统计 
- 
+- 不带deviceId则查询全局统计数据
+
 #### AI总结  
 - [`GET /api/ai/summary/:deviceId`](#getaisummarydeviceid) - 获取设备最近AI总结  
 - [`GET /api/ai/summaries`](#getaisummaries) - 获取所有设备总结  
@@ -22,6 +23,7 @@
 
 #### 其他
 - [`GET /api/ip`](#get-apiip) - 获取客户端IP  
+- [`GET /api/pageconfig`](#get-pageconfig) - 获取页面配置
 ---
 
 # 接口详情
@@ -130,14 +132,12 @@ GET /api/recent/手机
 | 参数 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
 | `date` | string | 当天 | 日期（YYYY-MM-DD） |
-| `timezoneOffset` | number | 0 | 时区偏移（小时） |
 
 **响应：**
 - `total` (number) - 总使用时长(分钟)
 - `apps` (object) - 各应用使用时长统计
 - `hours` (array) - 每小时使用时长统计(24小时)
 - `appHours` (object) - 各应用每小时使用时长统计
-- `timezoneOffset` (number) - 时区偏移(小时)
 - `appName` (string) - 应用名称
 
 ***
@@ -153,7 +153,6 @@ GET /api/recent/手机
 | 参数 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
 | `weekOffset` | number | 0 | 周偏移（0=本周，-1=上周，-2=上上周） |
-| `timezoneOffset` | number | 0 | 时区偏移（小时，例如UTC+8为8） |
 | `appName` | string | null | 应用名称（可选，不传则返回所有应用） |
 
 **响应：**
@@ -161,7 +160,6 @@ GET /api/recent/手机
 - `weekRange` (object) - 周日期范围
     - `start` (string) - 开始日期（YYYY-MM-DD）
     - `end` (string) - 结束日期（YYYY-MM-DD）
-- `timezoneOffset` (number) - 时区偏移（分钟）
 - `dailyTotals` (object) - 每日总使用时长统计（分钟）
     - `key: YYYY-MM-DD` - 日期
     - `value: number` - 该日总使用时长（分钟）
@@ -173,8 +171,8 @@ GET /api/recent/手机
 
 **示例请求：**
 ```http
-GET /api/weekly/device123?weekOffset=0&timezoneOffset=8
-GET /api/weekly/device123?weekOffset=-1&appName=微信&timezoneOffset=8
+GET /api/weekly/device123?weekOffset=0
+GET /api/weekly/device123?weekOffset=-1&appName=微信
 ```
 
 **示例响应：**
@@ -185,7 +183,6 @@ GET /api/weekly/device123?weekOffset=-1&appName=微信&timezoneOffset=8
     "start": "2025-09-22",
     "end": "2025-09-24"
   },
-  "timezoneOffset": 480,
   "dailyTotals": {
     "2025-09-22": 120.5,
     "2025-09-23": 180.25,
