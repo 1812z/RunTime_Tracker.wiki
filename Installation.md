@@ -44,7 +44,7 @@
    **网页配置(需要先确保后端访问正常)**
    
    打开 [在线配置工具](https://runtime-tracker-admin.pages.dev/admin)，输入服务器 URL 即可配置
-   > ⚠️ 注意：不支持 HTTP 连接，请使用 HTTPS
+   > ⚠️ 注意：不支持 HTTP 连接，请使用 HTTPS，为此你需要先配置好反代，确保能访问后端
 
 3. **启动服务**
 ```bash
